@@ -22,7 +22,9 @@ const Index = () => {
           exit={{ opacity: 0, y: -16 }}
           transition={{ duration: 0.4 }}
         >
-          {section === "index" && <IndexPage />}
+          {section === "index" && (
+            <IndexPage onNavigateToWork={() => setSection("work")} />
+          )}
           {section === "work" && <WorkPage />}
           {section === "process" && <ProcessPage />}
           {section === "lab" && <LabPage />}

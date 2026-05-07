@@ -74,7 +74,7 @@ export const CTABar = () => {
         initial={{ y: 80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.4, type: "spring", stiffness: 200, damping: 24 }}
-        className="fixed bottom-8 left-0 right-0 z-40 flex justify-center px-4 pointer-events-none"
+        className="fixed bottom-4 sm:bottom-8 left-0 right-0 z-40 flex justify-center px-4 pointer-events-none"
       >
         <div className="pointer-events-auto bg-brand-ink text-primary-foreground rounded-full pl-8 sm:pl-10 pr-2 py-2 flex items-center gap-6 sm:gap-10 shadow-float">
           <span className="text-base sm:text-lg font-medium hidden sm:block">
@@ -98,7 +98,7 @@ export const CTABar = () => {
         initial={{ y: 80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.6, type: "spring", stiffness: 200, damping: 24 }}
-        className="fixed right-5 sm:right-7 bottom-8 z-40"
+        className="fixed right-4 sm:right-7 bottom-20 sm:bottom-8 z-40"
       >
         <DialogTrigger asChild>
           <button

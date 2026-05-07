@@ -67,16 +67,16 @@ export const WorkPage = () => {
   const visible = active === "All Work" ? projects : projects.filter((p) => p.tags.includes(active));
 
   return (
-    <section className="px-6 md:px-12 pt-32 pb-48 max-w-[1500px] mx-auto">
+    <section className="px-4 sm:px-6 md:px-12 pt-36 sm:pt-32 pb-32 sm:pb-48 max-w-[1500px] mx-auto">
       <div className="eyebrow mb-8">01 / OUR PORTFOLIO</div>
-      <h1 className="font-display font-bold text-7xl md:text-[9rem] lg:text-[11rem] leading-[0.9] text-balance">
+      <h1 className="font-display font-bold text-5xl sm:text-7xl md:text-[9rem] lg:text-[11rem] leading-[0.9] text-balance">
         Proof of work.
       </h1>
-      <p className="text-xl md:text-2xl text-muted-foreground mt-8 max-w-2xl">
+      <p className="text-base sm:text-xl md:text-2xl text-muted-foreground mt-6 sm:mt-8 max-w-2xl">
         A selection of recently shipped storefronts — from handloom heirlooms to underground streetwear.
       </p>
 
-      <div className="flex flex-wrap gap-3 mt-16">
+      <div className="flex flex-wrap gap-2 sm:gap-3 mt-10 sm:mt-16">
         {filters.map((f) => {
           const isActive = active === f;
           return (
@@ -96,7 +96,7 @@ export const WorkPage = () => {
         })}
       </div>
 
-      <div className="grid md:grid-cols-2 gap-8 mt-16">
+      <div className="grid sm:grid-cols-2 gap-5 sm:gap-8 mt-10 sm:mt-16">
         {visible.map((p, i) => (
           <motion.a
             key={p.title}
@@ -145,7 +145,7 @@ export const WorkPage = () => {
             </div>
             <div className="p-8 flex items-end justify-between bg-card gap-6">
               <div>
-                <h3 className="font-display font-bold text-3xl md:text-4xl">{p.title}</h3>
+                <h3 className="font-display font-bold text-2xl md:text-3xl lg:text-4xl">{p.title}</h3>
                 <p className="text-muted-foreground mt-2 text-base md:text-lg">{p.desc}</p>
               </div>
               <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground shrink-0">

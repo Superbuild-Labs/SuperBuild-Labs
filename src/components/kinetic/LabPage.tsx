@@ -14,16 +14,16 @@ export const LabPage = () => {
   const [hovered, setHovered] = useState<number | null>(null);
 
   return (
-    <section className="px-6 md:px-12 pt-32 pb-48 max-w-[1500px] mx-auto">
+    <section className="px-4 sm:px-6 md:px-12 pt-36 sm:pt-32 pb-32 sm:pb-48 max-w-[1500px] mx-auto">
       <div className="eyebrow mb-8">03 / THE LAB</div>
-      <h1 className="font-display font-bold text-7xl md:text-[9rem] lg:text-[11rem] leading-[0.9] text-balance tracking-[-0.05em]">
+      <h1 className="font-display font-bold text-5xl sm:text-7xl md:text-[9rem] lg:text-[11rem] leading-[0.9] text-balance tracking-[-0.05em]">
         Experiments in motion.
       </h1>
-      <p className="text-xl md:text-2xl text-muted-foreground mt-8 max-w-2xl">
+      <p className="text-base sm:text-xl md:text-2xl text-muted-foreground mt-6 sm:mt-8 max-w-2xl">
         Half-built ideas, prototypes, and creative dead-ends we keep shipping anyway.
       </p>
 
-      <div className="grid md:grid-cols-3 gap-5 mt-16">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 mt-10 sm:mt-16">
         {experiments.map((e, i) => {
           const isHovered = hovered === i;
           return (

@@ -13,16 +13,16 @@ export const ProcessPage = () => {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="px-6 md:px-12 pt-32 pb-48 max-w-[1500px] mx-auto">
+    <section className="px-4 sm:px-6 md:px-12 pt-36 sm:pt-32 pb-32 sm:pb-48 max-w-[1500px] mx-auto">
       <div className="eyebrow mb-8">02 / HOW WE WORK</div>
-      <h1 className="font-display font-bold text-7xl md:text-[9rem] lg:text-[11rem] leading-[0.9] text-balance tracking-[-0.05em]">
+      <h1 className="font-display font-bold text-5xl sm:text-7xl md:text-[9rem] lg:text-[11rem] leading-[0.9] text-balance tracking-[-0.05em]">
         A method, not a guess.
       </h1>
-      <p className="text-xl md:text-2xl text-muted-foreground mt-8 max-w-2xl">
+      <p className="text-base sm:text-xl md:text-2xl text-muted-foreground mt-6 sm:mt-8 max-w-2xl">
         Four phases. Each one a deliberate step from rough idea to shipped product.
       </p>
 
-      <div className="grid lg:grid-cols-[1fr_1.2fr] gap-12 mt-20">
+      <div className="grid lg:grid-cols-[1fr_1.2fr] gap-8 sm:gap-12 mt-12 sm:mt-20">
         <div className="flex flex-col gap-3">
           {steps.map((s, i) => {
             const isActive = active === i;
@@ -51,7 +51,7 @@ export const ProcessPage = () => {
           initial={{ opacity: 0, scale: 0.96, rotate: -1 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ type: "spring", stiffness: 200, damping: 22 }}
-          className={`${steps[active].color} text-white rounded-[2rem] p-10 min-h-[460px] flex flex-col justify-between shadow-float relative overflow-hidden`}
+          className={`${steps[active].color} text-white rounded-[2rem] p-7 sm:p-10 min-h-[300px] sm:min-h-[460px] flex flex-col justify-between shadow-float relative overflow-hidden`}
         >
           <div className="font-mono text-xs tracking-[0.2em] text-white/80">{steps[active].n} / PHASE</div>
 
