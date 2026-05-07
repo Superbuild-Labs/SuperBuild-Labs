@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Mail, Phone, MapPin, MessageCircle, X } from "lucide-react";
+import { ArrowRight, Mail, Phone, MapPin, MessageCircle, Send } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -10,59 +10,135 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 
-const ContactDialogContent = () => (
-  <DialogContent className="sm:max-w-md bg-background border-border rounded-2xl">
-    <DialogHeader>
-      <div className="eyebrow mb-3">Get in touch</div>
-      <DialogTitle className="font-display text-3xl tracking-[-0.03em]">
-        Let's build something.
-      </DialogTitle>
-      <DialogDescription className="text-muted-foreground">
-        Tell us about your project — we'll get back within 24 hours.
-      </DialogDescription>
-    </DialogHeader>
+const CONTACT_EMAIL = "superbuildlabs@gmail.com";
 
-    <div className="mt-4 space-y-3">
-      <a
-        href="mailto:hello@kinetic.studio"
-        className="flex items-center gap-3 p-4 rounded-xl border border-border hover:bg-muted transition-colors group"
-      >
-        <div className="w-10 h-10 rounded-full bg-brand-ink text-primary-foreground flex items-center justify-center">
-          <Mail className="w-4 h-4" />
-        </div>
-        <div className="flex-1">
-          <div className="text-xs font-mono uppercase tracking-[0.18em] text-muted-foreground">Email</div>
-          <div className="font-medium">hello@kinetic.studio</div>
-        </div>
-        <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-      </a>
+const ContactDialogContent = () => {
+  const [form, setForm] = useState({ name: "", contact: "", message: "" });
+  const [sent, setSent] = useState(false);
 
-      <a
-        href="tel:+11234567890"
-        className="flex items-center gap-3 p-4 rounded-xl border border-border hover:bg-muted transition-colors group"
-      >
-        <div className="w-10 h-10 rounded-full bg-brand-ink text-primary-foreground flex items-center justify-center">
-          <Phone className="w-4 h-4" />
-        </div>
-        <div className="flex-1">
-          <div className="text-xs font-mono uppercase tracking-[0.18em] text-muted-foreground">Call</div>
-          <div className="font-medium">+1 (123) 456 7890</div>
-        </div>
-        <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-      </a>
+  const handleSend = () => {
+    if (!form.name.trim() || !form.message.trim()) return;
+    const subject = encodeURIComponent(`Project Inquiry from ${form.name}`);
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nContact: ${form.contact}\n\nMessage:\n${form.message}`
+    );
+    window.open(`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`, "_blank");
+    setSent(true);
+    setTimeout(() => setSent(false), 3000);
+    setForm({ name: "", contact: "", message: "" });
+  };
 
-      <div className="flex items-center gap-3 p-4 rounded-xl border border-border">
-        <div className="w-10 h-10 rounded-full bg-brand-ink text-primary-foreground flex items-center justify-center">
-          <MapPin className="w-4 h-4" />
-        </div>
-        <div className="flex-1">
-          <div className="text-xs font-mono uppercase tracking-[0.18em] text-muted-foreground">Studio</div>
-          <div className="font-medium">Bangalore · Remote worldwide</div>
+  return (
+    <DialogContent className="sm:max-w-md bg-background border-border rounded-2xl">
+      <DialogHeader>
+        <div className="eyebrow mb-3">Get in touch</div>
+        <DialogTitle className="font-display text-3xl tracking-[-0.03em]">
+          Let's build something.
+        </DialogTitle>
+        <DialogDescription className="text-muted-foreground">
+          Tell us about your project — we'll get back within 24 hours.
+        </DialogDescription>
+      </DialogHeader>
+
+      {/* Contact info links */}
+      <div className="mt-4 space-y-2">
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="flex items-center gap-3 p-4 rounded-xl border border-border hover:bg-muted transition-colors group"
+        >
+          <div className="w-10 h-10 rounded-full bg-brand-ink text-primary-foreground flex items-center justify-center shrink-0">
+            <Mail className="w-4 h-4" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="text-xs font-mono uppercase tracking-[0.18em] text-muted-foreground">Email</div>
+            <div className="font-medium truncate">{CONTACT_EMAIL}</div>
+          </div>
+          <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+        </a>
+
+        <a
+          href="tel:+916372663651"
+          className="flex items-center gap-3 p-4 rounded-xl border border-border hover:bg-muted transition-colors group"
+        >
+          <div className="w-10 h-10 rounded-full bg-brand-ink text-primary-foreground flex items-center justify-center shrink-0">
+            <Phone className="w-4 h-4" />
+          </div>
+          <div className="flex-1">
+            <div className="text-xs font-mono uppercase tracking-[0.18em] text-muted-foreground">Call</div>
+            <div className="font-medium">+91 63726 63651</div>
+          </div>
+          <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+        </a>
+
+        <div className="flex items-center gap-3 p-4 rounded-xl border border-border">
+          <div className="w-10 h-10 rounded-full bg-brand-ink text-primary-foreground flex items-center justify-center shrink-0">
+            <MapPin className="w-4 h-4" />
+          </div>
+          <div className="flex-1">
+            <div className="text-xs font-mono uppercase tracking-[0.18em] text-muted-foreground">Studio</div>
+            <div className="font-medium">Bhubaneswar · Remote worldwide</div>
+          </div>
         </div>
       </div>
-    </div>
-  </DialogContent>
-);
+
+      {/* Message form */}
+      <div className="mt-5 rounded-2xl border border-border bg-muted/40 p-4 space-y-3">
+        <div className="text-xs font-mono uppercase tracking-[0.18em] text-muted-foreground mb-1">
+          Send a message
+        </div>
+
+        <div className="grid grid-cols-2 gap-2">
+          <div className="flex flex-col gap-1">
+            <label className="text-xs text-muted-foreground font-medium">Your name *</label>
+            <input
+              type="text"
+              value={form.name}
+              onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+              placeholder="Aryan Kumar"
+              className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-ink/30 placeholder:text-muted-foreground/50"
+            />
+          </div>
+          <div className="flex flex-col gap-1">
+            <label className="text-xs text-muted-foreground font-medium">Phone / Email *</label>
+            <input
+              type="text"
+              value={form.contact}
+              onChange={(e) => setForm((f) => ({ ...f, contact: e.target.value }))}
+              placeholder="+91 ... / email"
+              className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-ink/30 placeholder:text-muted-foreground/50"
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <label className="text-xs text-muted-foreground font-medium">Your message *</label>
+          <textarea
+            value={form.message}
+            onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+            placeholder="Tell us about your project idea..."
+            rows={3}
+            className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-brand-ink/30 placeholder:text-muted-foreground/50"
+          />
+        </div>
+
+        <button
+          onClick={handleSend}
+          disabled={!form.name.trim() || !form.message.trim()}
+          className="w-full flex items-center justify-center gap-2 bg-brand-ink text-primary-foreground rounded-xl py-2.5 text-sm font-semibold transition-all hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          {sent ? (
+            <>✓ Opening your mail app…</>
+          ) : (
+            <>
+              <Send className="w-4 h-4" />
+              Send Message
+            </>
+          )}
+        </button>
+      </div>
+    </DialogContent>
+  );
+};
 
 export const CTABar = () => {
   const [open, setOpen] = useState(false);

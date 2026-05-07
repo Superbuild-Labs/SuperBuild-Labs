@@ -44,7 +44,7 @@ const featuredWorks = [
 export const IndexPage = ({ onNavigateToWork }: { onNavigateToWork?: () => void }) => {
   return (
     <section className="px-4 sm:px-6 md:px-12 pt-36 sm:pt-32 pb-32 sm:pb-40">
-      <div className="grid lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-20 items-center max-w-[1500px] mx-auto">
+      <div className="grid lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-20 items-center max-w-[1500px] mx-auto min-h-[calc(100vh-8rem)]">
         <div>
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="eyebrow mb-6 sm:mb-10">
             DESIGN &amp; DEV AGENCY
@@ -53,7 +53,7 @@ export const IndexPage = ({ onNavigateToWork }: { onNavigateToWork?: () => void 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.05, duration: 0.6 }}
-            className="font-display font-bold text-5xl sm:text-7xl md:text-8xl leading-[0.88] text-balance tracking-[-0.05em]"
+            className="font-display font-bold text-5xl sm:text-7xl md:text-8xl lg:text-[10.5rem] leading-[0.88] text-balance tracking-[-0.05em]"
           >
             We build the tools of the new economy.
           </motion.h1>

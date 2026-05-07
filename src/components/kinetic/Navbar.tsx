@@ -45,9 +45,9 @@ export const Navbar = ({ active, onChange }: { active: Section; onChange: (s: Se
       }`}
     >
       <button onClick={() => onChange("index")} className="text-left shrink-0">
-        <div className="font-display font-bold text-xl md:text-2xl tracking-tight">KINETIC</div>
+        <div className="font-display font-bold text-xl md:text-2xl tracking-tight">SuperBuild Labs</div>
         <div className="font-mono text-[9px] md:text-[10px] tracking-[0.2em] md:tracking-[0.25em] text-muted-foreground mt-0.5">
-          SYSTEMS &amp; AESTHETICS
+          BUILD · DESIGN · LAUNCH
         </div>
       </button>
 
