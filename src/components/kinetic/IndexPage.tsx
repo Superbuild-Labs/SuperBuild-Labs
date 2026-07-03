@@ -2,11 +2,11 @@ import { motion } from "framer-motion";
 import { CardStack } from "./CardStack";
 import { Tag } from "./Tag";
 import { ArrowUpRight } from "lucide-react";
-import handloomImg from "@/assets/work-handloom.jpg";
-import vibesImg from "@/assets/work-vibes.jpg";
-import kalanjaliImg from "@/assets/work-kalanjali.jpg";
-import streetkultImg from "@/assets/work-streetkult.jpg";
-import eleveImg from "@/assets/work-eleve.jpg";
+import handloomImg from "@/assets/work-handloom.webp";
+import vibesImg from "@/assets/work-vibes.webp";
+import kalanjaliImg from "@/assets/work-kalanjali.webp";
+import streetkultImg from "@/assets/work-streetkult.webp";
+import eleveImg from "@/assets/work-eleve.webp";
 
 const featuredWorks = [
   {

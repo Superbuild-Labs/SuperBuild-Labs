@@ -3,10 +3,62 @@ import { useState } from "react";
 import { Globe, Layers, Sparkles, Code2, X, Heart } from "lucide-react";
 
 const cards = [
-  { id: 1, label: "01 / STRATEGY", title: "Product Vision", desc: 'Defining the "What" before the "How".', color: "bg-brand-orange", accentTop: "bg-brand-blue", icon: Globe },
-  { id: 2, label: "02 / DESIGN", title: "Systems Thinking", desc: "Interfaces engineered for clarity.", color: "bg-brand-ink", accentTop: "bg-brand-orange", icon: Layers },
-  { id: 3, label: "03 / MOTION", title: "Kinetic Detail", desc: "Choreographed micro-interactions.", color: "bg-brand-blue", accentTop: "bg-brand-ink", icon: Sparkles },
-  { id: 4, label: "04 / BUILD", title: "Production Code", desc: "Type-safe. Performant. Shipped.", color: "bg-foreground", accentTop: "bg-brand-orange", icon: Code2 },
+  { 
+    id: 1, 
+    label: "01 / STRATEGY", 
+    title: "Product Vision", 
+    desc: 'Defining the "What" before the "How".', 
+    color: "bg-brand-orange", 
+    accentTop: "bg-brand-blue", 
+    icon: Globe,
+    textColor: "text-white",
+    labelColor: "text-white/80",
+    circleClass: "bg-white",
+    iconClass: "text-brand-blue",
+    btnClass: "bg-white/20 hover:bg-white/30 text-white"
+  },
+  { 
+    id: 2, 
+    label: "02 / DESIGN", 
+    title: "Systems Thinking", 
+    desc: "Interfaces engineered for clarity.", 
+    color: "bg-brand-ink", 
+    accentTop: "bg-brand-orange", 
+    icon: Layers,
+    textColor: "text-white dark:text-primary-foreground",
+    labelColor: "text-white/80 dark:text-primary-foreground/75",
+    circleClass: "bg-white dark:bg-muted",
+    iconClass: "text-brand-orange",
+    btnClass: "bg-white/20 dark:bg-muted hover:bg-white/30 dark:hover:bg-muted/80 text-white dark:text-primary-foreground"
+  },
+  { 
+    id: 3, 
+    label: "03 / MOTION", 
+    title: "Kinetic Detail", 
+    desc: "Choreographed micro-interactions.", 
+    color: "bg-brand-blue", 
+    accentTop: "bg-brand-ink", 
+    icon: Sparkles,
+    textColor: "text-white",
+    labelColor: "text-white/80",
+    circleClass: "bg-white",
+    iconClass: "text-brand-ink dark:text-brand-blue",
+    btnClass: "bg-white/20 hover:bg-white/30 text-white"
+  },
+  { 
+    id: 4, 
+    label: "04 / BUILD", 
+    title: "Production Code", 
+    desc: "Type-safe. Performant. Shipped.", 
+    color: "bg-foreground", 
+    accentTop: "bg-brand-orange", 
+    icon: Code2,
+    textColor: "text-white dark:text-primary-foreground",
+    labelColor: "text-white/80 dark:text-primary-foreground/75",
+    circleClass: "bg-white dark:bg-muted",
+    iconClass: "text-brand-blue",
+    btnClass: "bg-white/20 dark:bg-muted hover:bg-white/30 dark:hover:bg-muted/80 text-white dark:text-primary-foreground"
+  },
 ];
 
 const SWIPE_THRESHOLD = 80;
@@ -54,40 +106,39 @@ function DraggableCard({
       <motion.div style={{ opacity: leftOpacity }} className="absolute inset-0 bg-red-500 rounded-[2rem] pointer-events-none z-20" />
       <motion.div style={{ opacity: rightOpacity }} className="absolute inset-0 bg-green-400 rounded-[2rem] pointer-events-none z-20" />
 
-      <div className="font-mono text-[11px] tracking-[0.2em] text-white/80 relative z-10">{card.label}</div>
+      <div className={`font-mono text-[11px] tracking-[0.2em] ${card.labelColor} relative z-10`}>{card.label}</div>
 
       <div className="flex-1 flex items-center justify-center relative z-10">
         <motion.div
           animate={{ rotate: [0, 8, -8, 0] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="w-32 h-32 rounded-full bg-white flex items-center justify-center"
+          className={`w-32 h-32 rounded-full ${card.circleClass} flex items-center justify-center`}
         >
           <Icon
-            className="w-12 h-12"
-            style={{ color: `hsl(var(--brand-${card.id === 2 ? "orange" : card.id === 3 ? "ink" : "blue"}))` }}
+            className={`w-12 h-12 ${card.iconClass}`}
             strokeWidth={1.5}
           />
         </motion.div>
       </div>
 
-      <div className="text-white relative z-10">
+      <div className={`${card.textColor} relative z-10`}>
         <h3 className="font-display text-3xl font-bold">{card.title}</h3>
-        <p className="text-white/85 mt-1">{card.desc}</p>
+        <p className="opacity-85 mt-1">{card.desc}</p>
       </div>
 
       {/* Action buttons */}
       <div className="absolute bottom-6 right-6 flex gap-2 z-10">
         <button
           onClick={(e) => { e.stopPropagation(); onSwipe("left"); }}
-          className="w-11 h-11 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur flex items-center justify-center text-white transition"
+          className={`w-11 h-11 rounded-full ${card.btnClass} backdrop-blur flex items-center justify-center transition`}
         >
           <X className="w-4 h-4" />
         </button>
         <button
           onClick={(e) => { e.stopPropagation(); onLike(); onSwipe("right"); }}
-          className="w-11 h-11 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur flex items-center justify-center text-white transition"
+          className={`w-11 h-11 rounded-full ${card.btnClass} backdrop-blur flex items-center justify-center transition`}
         >
-          <Heart className={`w-4 h-4 ${isLiked ? "fill-white" : ""}`} />
+          <Heart className={`w-4 h-4 ${isLiked ? "fill-current" : ""}`} />
         </button>
       </div>
     </motion.div>

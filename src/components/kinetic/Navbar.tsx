@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { ThemeToggle } from "./ThemeToggle";
 
 export type Section = "index" | "work" | "process" | "lab";
 
@@ -45,35 +46,38 @@ export const Navbar = ({ active, onChange }: { active: Section; onChange: (s: Se
       }`}
     >
       <button onClick={() => onChange("index")} className="text-left shrink-0">
-        <div className="font-display font-bold text-xl md:text-2xl tracking-tight">SuperBuild Labs</div>
+        <div className="font-display font-bold text-xl md:text-2xl tracking-tight">Kinetic</div>
         <div className="font-mono text-[9px] md:text-[10px] tracking-[0.2em] md:tracking-[0.25em] text-muted-foreground mt-0.5">
-          BUILD · DESIGN · LAUNCH
+          SYSTEMS & AESTHETICS
         </div>
       </button>
 
-      <nav className="bg-card rounded-full p-1 sm:p-1.5 shadow-card border border-border flex items-center self-start sm:self-auto">
-        {items.map((item) => {
-          const isActive = active === item.id;
-          return (
-            <button
-              key={item.id}
-              onClick={() => onChange(item.id)}
-              className="relative px-3 sm:px-5 md:px-7 py-2 sm:py-2.5 text-xs sm:text-sm font-medium z-10 transition-colors whitespace-nowrap"
-            >
-              {isActive && (
-                <motion.span
-                  layoutId="nav-pill"
-                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  className="absolute inset-0 bg-brand-ink rounded-full -z-10"
-                />
-              )}
-              <span className={isActive ? "text-primary-foreground" : "text-foreground/80 hover:text-foreground"}>
-                {item.label}
-              </span>
-            </button>
-          );
-        })}
-      </nav>
+      <div className="flex items-center gap-2 self-start sm:self-auto">
+        <nav className="bg-card rounded-full p-1 sm:p-1.5 shadow-card border border-border flex items-center">
+          {items.map((item) => {
+            const isActive = active === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => onChange(item.id)}
+                className="relative px-3 sm:px-5 md:px-7 py-2 sm:py-2.5 text-xs sm:text-sm font-medium z-10 transition-colors whitespace-nowrap"
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 bg-brand-ink rounded-full -z-10"
+                  />
+                )}
+                <span className={isActive ? "text-primary-foreground" : "text-foreground/80 hover:text-foreground"}>
+                  {item.label}
+                </span>
+              </button>
+            );
+          })}
+        </nav>
+        <ThemeToggle />
+      </div>
     </motion.header>
   );
 };

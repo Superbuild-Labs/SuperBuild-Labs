@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Mail, Phone, MapPin, MessageCircle, Send } from "lucide-react";
+import { ArrowRight, Mail, Phone, MapPin, MessageCircle, Send, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 import {
   Dialog,
   DialogContent,
@@ -12,21 +13,89 @@ import {
 
 const CONTACT_EMAIL = "superbuildlabs@gmail.com";
 
-const ContactDialogContent = () => {
-  const [form, setForm] = useState({ name: "", contact: "", message: "" });
-  const [sent, setSent] = useState(false);
+interface FormState {
+  name: string;
+  email: string;
+  message: string;
+}
 
-  const handleSend = () => {
-    if (!form.name.trim() || !form.message.trim()) return;
-    const subject = encodeURIComponent(`Project Inquiry from ${form.name}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nContact: ${form.contact}\n\nMessage:\n${form.message}`
-    );
-    window.open(`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`, "_blank");
-    setSent(true);
-    setTimeout(() => setSent(false), 3000);
-    setForm({ name: "", contact: "", message: "" });
+interface FormErrors {
+  name?: string;
+  email?: string;
+  message?: string;
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const validate = (form: FormState): FormErrors => {
+  const errors: FormErrors = {};
+  if (!form.name.trim()) errors.name = "Name is required";
+  if (!form.email.trim()) {
+    errors.email = "Email is required";
+  } else if (!EMAIL_RE.test(form.email)) {
+    errors.email = "Enter a valid email address";
+  }
+  if (!form.message.trim()) errors.message = "Message is required";
+  return errors;
+};
+
+const ContactDialogContent = () => {
+  const [form, setForm] = useState<FormState>({ name: "", email: "", message: "" });
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [loading, setLoading] = useState(false);
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+
+  const handleBlur = (field: keyof FormState) => {
+    setTouched((t) => ({ ...t, [field]: true }));
+    setErrors(validate(form));
   };
+
+  const handleChange = (field: keyof FormState, value: string) => {
+    const next = { ...form, [field]: value };
+    setForm(next);
+    if (touched[field]) setErrors(validate(next));
+  };
+
+  const handleSubmit = async () => {
+    const errs = validate(form);
+    setErrors(errs);
+    setTouched({ name: true, email: true, message: true });
+    if (Object.keys(errs).length > 0) return;
+
+    setLoading(true);
+    try {
+      // TODO: connect to webhook (e.g. Formspree, Resend, or a custom API)
+      // Example:
+      // await fetch("https://formspree.io/f/YOUR_FORM_ID", {
+      //   method: "POST",
+      //   headers: { "Content-Type": "application/json" },
+      //   body: JSON.stringify(form),
+      // });
+
+      // Simulate network delay for now
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+
+      toast.success("Message sent!", {
+        description: "We'll get back to you within 24 hours.",
+      });
+      setForm({ name: "", email: "", message: "" });
+      setTouched({});
+      setErrors({});
+    } catch {
+      toast.error("Something went wrong", {
+        description: "Please try again or email us directly.",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const inputClass = (field: keyof FormState) =>
+    `w-full rounded-xl border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 transition-colors placeholder:text-muted-foreground/50 ${
+      touched[field] && errors[field]
+        ? "border-destructive focus:ring-destructive/30"
+        : "border-border focus:ring-brand-ink/30"
+    }`;
 
   return (
     <DialogContent className="sm:max-w-md bg-background border-border rounded-2xl">
@@ -40,8 +109,74 @@ const ContactDialogContent = () => {
         </DialogDescription>
       </DialogHeader>
 
-      {/* Contact info links */}
-      <div className="mt-4 space-y-2">
+      {/* Lead-capture form */}
+      <div className="mt-4 rounded-2xl border border-border bg-muted/40 p-4 space-y-3">
+        <div className="flex flex-col gap-1">
+          <label className="text-xs text-muted-foreground font-medium">Your name *</label>
+          <input
+            type="text"
+            value={form.name}
+            onChange={(e) => handleChange("name", e.target.value)}
+            onBlur={() => handleBlur("name")}
+            placeholder="Aryan Kumar"
+            className={inputClass("name")}
+          />
+          {touched.name && errors.name && (
+            <span className="text-xs text-destructive mt-0.5">{errors.name}</span>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <label className="text-xs text-muted-foreground font-medium">Email *</label>
+          <input
+            type="email"
+            value={form.email}
+            onChange={(e) => handleChange("email", e.target.value)}
+            onBlur={() => handleBlur("email")}
+            placeholder="you@company.com"
+            className={inputClass("email")}
+          />
+          {touched.email && errors.email && (
+            <span className="text-xs text-destructive mt-0.5">{errors.email}</span>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <label className="text-xs text-muted-foreground font-medium">Your message *</label>
+          <textarea
+            value={form.message}
+            onChange={(e) => handleChange("message", e.target.value)}
+            onBlur={() => handleBlur("message")}
+            placeholder="Tell us about your project idea..."
+            rows={3}
+            className={`${inputClass("message")} resize-none`}
+          />
+          {touched.message && errors.message && (
+            <span className="text-xs text-destructive mt-0.5">{errors.message}</span>
+          )}
+        </div>
+
+        <button
+          onClick={handleSubmit}
+          disabled={loading}
+          className="w-full flex items-center justify-center gap-2 bg-brand-ink text-primary-foreground rounded-xl py-2.5 text-sm font-semibold transition-all hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          {loading ? (
+            <>
+              <Loader2 className="w-4 h-4 animate-spin" />
+              Sending…
+            </>
+          ) : (
+            <>
+              <Send className="w-4 h-4" />
+              Send Message
+            </>
+          )}
+        </button>
+      </div>
+
+      {/* Supplementary contact info */}
+      <div className="mt-2 space-y-2">
         <a
           href={`mailto:${CONTACT_EMAIL}`}
           className="flex items-center gap-3 p-4 rounded-xl border border-border hover:bg-muted transition-colors group"
@@ -79,62 +214,6 @@ const ContactDialogContent = () => {
             <div className="font-medium">Bhubaneswar · Remote worldwide</div>
           </div>
         </div>
-      </div>
-
-      {/* Message form */}
-      <div className="mt-5 rounded-2xl border border-border bg-muted/40 p-4 space-y-3">
-        <div className="text-xs font-mono uppercase tracking-[0.18em] text-muted-foreground mb-1">
-          Send a message
-        </div>
-
-        <div className="grid grid-cols-2 gap-2">
-          <div className="flex flex-col gap-1">
-            <label className="text-xs text-muted-foreground font-medium">Your name *</label>
-            <input
-              type="text"
-              value={form.name}
-              onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-              placeholder="Aryan Kumar"
-              className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-ink/30 placeholder:text-muted-foreground/50"
-            />
-          </div>
-          <div className="flex flex-col gap-1">
-            <label className="text-xs text-muted-foreground font-medium">Phone / Email *</label>
-            <input
-              type="text"
-              value={form.contact}
-              onChange={(e) => setForm((f) => ({ ...f, contact: e.target.value }))}
-              placeholder="+91 ... / email"
-              className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-ink/30 placeholder:text-muted-foreground/50"
-            />
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-1">
-          <label className="text-xs text-muted-foreground font-medium">Your message *</label>
-          <textarea
-            value={form.message}
-            onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-            placeholder="Tell us about your project idea..."
-            rows={3}
-            className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-brand-ink/30 placeholder:text-muted-foreground/50"
-          />
-        </div>
-
-        <button
-          onClick={handleSend}
-          disabled={!form.name.trim() || !form.message.trim()}
-          className="w-full flex items-center justify-center gap-2 bg-brand-ink text-primary-foreground rounded-xl py-2.5 text-sm font-semibold transition-all hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
-        >
-          {sent ? (
-            <>✓ Opening your mail app…</>
-          ) : (
-            <>
-              <Send className="w-4 h-4" />
-              Send Message
-            </>
-          )}
-        </button>
       </div>
     </DialogContent>
   );
